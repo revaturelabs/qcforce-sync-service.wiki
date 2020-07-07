@@ -5,4 +5,4 @@ At Revature, the Quality Control (QC) Team manually distributes and reviews surv
 
 The Sync Service is responsible for automating this process of retrieving, syncing, and transferring the data that will be analyzed. 
 
-
+[Documentation](https://sync-service-revature.s3.us-east-2.amazonaws.com/index.html)
