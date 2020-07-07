@@ -24,3 +24,8 @@
 **Problem**: Currently, the queues, exchanges, and routing keys have their names hard-coded.
 
 **Possible Solution**: Adding these values as environment variables in an application.yml file.
+
+## 6. Adding clusters of messaging queues
+**Problem**: Currently, there only exist two messages queues: one publishing to Survey Service and another publishing to the training service. Hence, if these messaging queues go down, then there will be no stable way of transferring data to the two services and there will be no way of displaying new information on the web application.
+
+**Possible Solution**: Adding a cluster of messaging queues for the Survey Service and another cluster for the Training Service would tremendously reduce the probability of the web application no longer becoming useful. 
