@@ -1,5 +1,2 @@
 # Transfering Data to the Survey Service and Training Service
-
-Use to transfer data to the survey service and training service.
-
-All information on how to setup/download RabbitMQ is on https://www.rabbitmq.com/#getstarted
+A messaging queue was used to allow the Sync Service to stably transfer data to the Survey Service and Training Service in such a way that the services are de-coupled, and data is not lost if a service goes down. Furthermore, the messaging queue allows one to manage the flow of data so that the neither Survey Service nor Training Service becomes overwhelmed with data messages. [Here is all the information needed to setup/download RabbitMQ.](https://www.rabbitmq.com/#getstarted)
