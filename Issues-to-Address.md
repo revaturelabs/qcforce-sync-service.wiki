@@ -15,7 +15,7 @@
 
 **Possible Solutions**: One solution would be to try to use other Google API key alternatives - especially if a GSuite account is provided given one can use a private Google API key. Another possible solution (although one needs to research more into this), if a GSuite account is provided, one can even execute a Google Script from the Sync Service Application that retrieves Google spreadsheet information directly. 
 
-## 4. Removing the hard-coded google service account URL (CLIENT_ID), google service account scopes URL's (SCOPES), Google spreadsheet ID (SPREAD_SHEET_ID), and .p12 Google credentials file name from the SheetsServiceConfig class
+## 4. Removing the hard-coded google service account URL, Google service account scopes, Google spreadsheet ID, and .p12 Google credentials file name from the SheetsServiceConfig class
 **Problem**: Currently, there is hard-coded information for configuring/connecting to the Google Sheets API in the SheetsServiceConfig class.
 
 **Possible Solution**: Adding these values as environment variables in an application.yml file.
