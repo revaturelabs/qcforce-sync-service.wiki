@@ -11,7 +11,7 @@
 **Possible Solution**: Call the synchronization process present in the Sync Service on a survey submittal from an Angular web application. 
 
 ## 3. Making the Sync Service application functional while removing/separating the .p12 Google credentials file from the Sync Service classpath.
-**Problem**: Currently, in order to access a Google Sheet and use the Google Sheets API, one must read the .p12 file from the classpath. This is a security issue.
+**Problem**: Currently, in order to access a Google Sheet and use the Google Sheets API, one must read the .p12 file from the **src/main/resources** classpath. This is a security issue.
 
 **Possible Solutions**: One solution would be to try to use other Google API key alternatives - especially if a GSuite account is provided given one can use a private Google API key. Another possible solution (although one needs to research more into this), if a GSuite account is provided, one can even execute a Google Script from the Sync Service Application that retrieves Google spreadsheet information directly. 
 
