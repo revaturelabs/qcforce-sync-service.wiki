@@ -42,8 +42,8 @@
 * **sheets-service-config**:
   * **clientID**: the Google client ID used to make requests to the Google API
   * **scopes**: the URL that identifies the scope of access the Survey Service has when accessing Google Sheets data
-  * **credentialsFilePrefix**: the file name of the .p12 credentials file
-  * **credentialsFileSuffix**: ${sheets_service_credentialsFileSuffix:.p12}
+  * **credentialsFilePrefix**: the file name of the .p12 Google Service account's credentials file
+  * **credentialsFileSuffix**: the suffix of the .p12 Google Service account's credentials file
   * **spreadSheetID**: the ID of the Google Sheets spreadsheet that the Sync Service is accessing via the Google Sheets API
 * **scheduler**:
   * **[fixedDelay](https://www.baeldung.com/spring-scheduled-tasks)**: used for configuring a sync to run after a fixed delay
