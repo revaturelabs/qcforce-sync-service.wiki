@@ -1,59 +1,49 @@
+# The Purpose for Every application.yml Property
 
-server:
-  port: ${custom_port:8085}
-
-spring:
-  codec:
-    max-in-memory-size: 10MB
-
-  application:
-    name: ${application_name:SyncService}
-
-  rabbitmq:
-    host: ${rabbitmq_host}
-    port: ${rabbitmq_port:5672}
-    username: ${rabbitmq_username}
-    password: ${rabbitmq_password}
-
-  datasource:
-    driverClassName: ${datasource_driverClassName:org.postgresql.Driver}
-    url: ${datasource_url}
-    username: ${datasource_username}
-    password: ${datasource_password}
-
-  jpa:
-    properties:
-      hibernate:
-        dialect: ${jap_properties_hibernate_dialect:org.hibernate.dialect.PostgreSQLDialect}
-
-eureka:
-  client:
-    registerWithEureka: true
-    fetchRegistry: true
-    service-url:
-      defaultZone: ${eureka_url:http://localhost:8761/eureka/}
-
-  instance:
-    hostname: ${HOSTNAME:${spring.application.name}}
-    preferIpAddress: false
-    instanceId: ${spring.application.name}:${vcap.application.instance_id:${spring.application.instance_id:${random.value}}}:${server.port}
-
-
-sync-service:
-  rabbitMQ-config:
-    formResponseQueue: ${sync_service_formResponseQueue:FormResponse-Queue}
-    batchDataQueue: ${sync_service_batchDataQueue:BatchData-Queue}
-    formResponseRoutingKey: ${sync_service_formResponseRoutingKey:FormResponse-Queue-Key}
-    batchDataRoutingKey: ${sync_service_batchDataRoutingKey:BatchData-Key}
-    formResponseExchange: ${sync_service_formResponseExchange:FormResponse-Exchange}
-    batchDataExchange: ${sync_service_batchDataExchange:BatchData-Exchange}
-
-  sheets-service-config:
-    clientID: ${sheets_service_clientID}
-    scopes: ${sheets_service_scopes:https://spreadsheets.google.com/feeds}
-    credentialsFilePrefix: ${sheets_service_credentialsFilePrefix}
-    credentialsFileSuffix: ${sheets_service_credentialsFileSuffix:.p12}
-    spreadSheetID: ${sheets_service_spreadSheetID}
-
-  scheduler:
-    fixedDelay: ${scheduler_fixedDelay:86400000}
+## 1. Server Properties
+* **port**: custom port for the Sync Service
+## 2. Spring Configuration Properties 
+* **[codec](https://docs.spring.io/spring-integration/reference/html/codec.html#:~:text=Customizing%20Kryo-,Codec,objects%20need%20not%20implement%20Serializable%20.)**:  
+    * **max-in-memory-size**: One sets a maximum in-memory size so that one doesn't exceed the limit on max bytes to buffer when calling a JSON REST API (that has a large response size).
+* **application**: 
+    * **name**: The name of the application. This is set so that that one can register the application for Eureka registration.
+* **[rabbitmq](https://www.rabbitmq.com/#getstarted)**:
+    * **host**: the host URL for the RabbitMQ instance that was set up
+    * **port**: the port that is set for the RabbitMQ instance when setting up RabbitMQ messaging queues 
+    * **username**: the username for the RabbitMQ account
+    * **password**: the password for the RabbitMQ account
+* **datasource**:
+    * **driverClassName**: the driver class name for the relational database being used
+    * **url**: the URL for the database instance that is used to connect to the database. For AWS, this is now as the hostname or **endpoint**.
+    * **username**: the username that was configured for the RDS database
+    * **password**: the password that was configured for the RDS database
+* **jpa**:
+    * **properties**:
+      * **hibernate**:
+        * **dialect**: given the RDS database being used, one states the language (or dialect) being used for querying (such as MySQL or PostgreSQL).
+## 4. Eureka Properties 
+* **client**:
+  * **registerWithEureka**: true - Indicates whether or not this instance should register its information with eureka server for discovery by others. In some cases, you do not want your instances to be discovered whereas you just want do discover other instances.
+  * **fetchRegistry**: true - Eureka clients fetch the service registry from the Eureka server so it can discover other services and communicate with them. 
+  * **service-url**:
+    * **defaultZone**: string fallback value that provides the service URL for any client that does not express a preference
+* **instance**:
+    * **hostname**: ${HOSTNAME:${spring.application.name}}
+    * **preferIpAddress**: false
+    * **[instanceId](https://user-images.githubusercontent.com/56474640/87254867-fdf14a80-c453-11ea-8ede-2c7d75657334.png)**: ${spring.application.name}:${vcap.application.instance_id:${spring.application.instance_id:${random.value}}}:${server.port}
+## 5. Sync Service Configuration properties used WITHIN the Code  
+* **rabbitMQ-config**:
+  * **formResponseQueue**: name of the RabbitMQ messaging queue that sends form responses survey data to the Survey Service
+  * **batchDataQueue**: name of the RabbitMQ messaging queue that sends Caliber batch data to the Training Service
+  * **formResponseRoutingKey**: name of the routing key for the RabbitMQ messaging queue that sends form responses survey data to the Survey Service
+  * **batchDataRoutingKey**: name of the routing key for the RabbitMQ messaging queue that sends Caliber batch data to the Training Service
+  * **formResponseExchange**: name of the exchange for the RabbitMQ messaging queue that sends form responses survey data to the Survey Service 
+  * **batchDataExchange**: name of the exchange for the RabbitMQ messaging queue that sends Caliber batch data to the Training Service 
+* **sheets-service-config**:
+  * **clientID**: the Google client ID used to make requests to the Google API
+  * **scopes**: the URL that identifies the scope of access the Survey Service has when accessing Google Sheets data
+  * **credentialsFilePrefix**: the file name of the .p12 credentials file
+  * **credentialsFileSuffix**: ${sheets_service_credentialsFileSuffix:.p12}
+  * **spreadSheetID**: the ID of the Google Sheets spreadsheet that the Sync Service is accessing via the Google Sheets API
+* **scheduler**:
+  * **[fixedDelay](https://www.baeldung.com/spring-scheduled-tasks)**: used for configuring a sync to run after a fixed delay
