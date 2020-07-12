@@ -31,7 +31,7 @@
     * **hostname**: ${HOSTNAME:${spring.application.name}}
     * **preferIpAddress**: false
     * **[instanceId](https://user-images.githubusercontent.com/56474640/87254867-fdf14a80-c453-11ea-8ede-2c7d75657334.png)**: ${spring.application.name}:${vcap.application.instance_id:${spring.application.instance_id:${random.value}}}:${server.port}
-## 4. Sync Service Configuration properties used or Environment variables used WITHIN the Code  
+## 4. Sync Service Configuration properties or Environment variables used WITHIN the Code  
 * **rabbitMQ-config**:
   * **formResponseQueue**: name of the RabbitMQ messaging queue that sends form responses survey data to the Survey Service
   * **batchDataQueue**: name of the RabbitMQ messaging queue that sends Caliber batch data to the Training Service
