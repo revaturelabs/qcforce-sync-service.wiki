@@ -21,7 +21,7 @@
     * **properties**:
       * **hibernate**:
         * **dialect**: given the RDS database being used, one states the language (or dialect) being used for querying (such as MySQL or PostgreSQL).
-## 4. Eureka Properties 
+## 3. Eureka Properties 
 * **client**:
   * **registerWithEureka**: true - Indicates whether or not this instance should register its information with eureka server for discovery by others. In some cases, you do not want your instances to be discovered whereas you just want do discover other instances.
   * **fetchRegistry**: true - Eureka clients fetch the service registry from the Eureka server so it can discover other services and communicate with them. 
@@ -31,7 +31,7 @@
     * **hostname**: ${HOSTNAME:${spring.application.name}}
     * **preferIpAddress**: false
     * **[instanceId](https://user-images.githubusercontent.com/56474640/87254867-fdf14a80-c453-11ea-8ede-2c7d75657334.png)**: ${spring.application.name}:${vcap.application.instance_id:${spring.application.instance_id:${random.value}}}:${server.port}
-## 5. Sync Service Configuration properties used WITHIN the Code  
+## 4. Sync Service Configuration properties used WITHIN the Code  
 * **rabbitMQ-config**:
   * **formResponseQueue**: name of the RabbitMQ messaging queue that sends form responses survey data to the Survey Service
   * **batchDataQueue**: name of the RabbitMQ messaging queue that sends Caliber batch data to the Training Service
